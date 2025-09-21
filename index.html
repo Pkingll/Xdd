@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <title>تجربة إشعار</title>
+</head>
+<body style="font-family:Arial; text-align:center; margin-top:50px; direction:rtl;">
+  <h2>تجربة إشعار في التطبيق 📱</h2>
+  <p>هذا ملف HTML بسيط تمهيدي.</p>
+
+<script>
+  // لما يفتح التطبيق
+  window.onload = function() {
+    // نطلب الإذن (مرة وحدة فقط)
+    if (Notification && Notification.permission !== "granted") {
+      Notification.requestPermission().then(p => {
+        if (p === "granted") {
+          showNotif();
+        }
+      });
+    } else if (Notification.permission === "granted") {
+      showNotif();
+    }
+  };
+
+  // دالة تعرض الإشعار
+  function showNotif() {
+    new Notification("مرحبا 👋", {
+      body: "تم فتح التطبيق الآن!",
+      icon: "https://cdn-icons-png.flaticon.com/512/1827/1827349.png"
+    });
+  }
+</script>
+</body>
+</html>
